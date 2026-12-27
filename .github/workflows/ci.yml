@@ -1,0 +1,22 @@
+name: RTL Simulation & Lint CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Open-Source EDA Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator yosys
+      - name: Verilator Lint
+        run: make lint
+      - name: Run Self-Checking Simulations
+        run: make sim
+      - name: Yosys Synthesis Check
+        run: make yosys

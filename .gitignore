@@ -1,0 +1,12 @@
+build_quartus/
+results/*.vvp
+results/*.vcd
+*.log
+*.jou
+*.pb
+work/
+transcript
+vsim.wlf
+__pycache__/
+*.pyc
+.DS_Store
