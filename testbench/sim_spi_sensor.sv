@@ -21,6 +21,7 @@ module sim_spi_sensor (
     int         byte_cnt;
     logic       is_write;
     logic [6:0] reg_addr;
+    logic [7:0] completed_byte;
 
     // Effective sampling/shifting clocks based on CPOL/CPHA
     wire sample_clk = (cpol ^ cpha) ? ~sclk : sclk; // Rising edge = sample
@@ -59,7 +60,7 @@ module sim_spi_sensor (
         if (!cs_n) begin
             rx_shift <= {rx_shift[6:0], mosi};
             if (bit_cnt == 7) begin
-                automatic logic [7:0] completed_byte = {rx_shift[6:0], mosi};
+                completed_byte = {rx_shift[6:0], mosi};
                 bit_cnt <= 0;
                 if (byte_cnt == 0) begin
                     is_write <= completed_byte[7];

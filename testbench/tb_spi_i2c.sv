@@ -128,6 +128,8 @@ module tb_spi_i2c;
         logic [7:0] tmp, rx_b;
         logic       nack;
         logic [7:0] expected_q [0:15];
+        logic [6:0] addr;
+        logic [7:0] val, reg_a, wval;
 
         rst_n         = 1'b0;
         f_clr_err     = 1'b0; f_wr_en = 1'b0; f_rd_en = 1'b0; f_wr_data = 8'd0;
@@ -200,8 +202,8 @@ module tb_spi_i2c;
 
             // Randomized write + readback across 4 registers
             for (int r = 0; r < 4; r++) begin
-                automatic logic [6:0] addr = 7'h10 + r[6:0] + (mode * 4);
-                automatic logic [7:0] val  = $urandom_range(1, 254);
+                addr = 7'h10 + r[6:0] + (mode * 4);
+                val  = $urandom_range(1, 254);
                 spi_xfer_byte({1'b1, addr}, 1'b1, tmp);
                 spi_xfer_byte(val,          1'b0, tmp);
 
@@ -231,8 +233,8 @@ module tb_spi_i2c;
         // Write + Readback with clock stretching enabled
         stretch_en = 1'b1;
         for (int k = 0; k < 5; k++) begin
-            automatic logic [7:0] reg_a = 8'h20 + k[7:0];
-            automatic logic [7:0] wval  = $urandom_range(1, 254);
+            reg_a = 8'h20 + k[7:0];
+            wval  = $urandom_range(1, 254);
 
             // Write reg_a = wval
             i2c_step(1'b1, 1'b0, 1'b0, 1'b0, {7'h48, 1'b0}, tmp, nack);
