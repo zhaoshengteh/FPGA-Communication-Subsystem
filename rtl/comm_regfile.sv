@@ -33,7 +33,9 @@ module comm_regfile #(
     input  logic        reg_wr_en,
     input  logic        reg_rd_en,
     input  logic [7:0]  reg_addr,
+    /* verilator lint_off UNUSEDSIGNAL */
     input  logic [31:0] reg_wdata,
+    /* verilator lint_on UNUSEDSIGNAL */
     output logic [31:0] reg_rdata,
 
     // Control outputs

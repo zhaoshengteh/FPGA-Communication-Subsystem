@@ -106,7 +106,10 @@ module comm_cmd_bridge (
 
     state_t     state;
     logic [7:0] cmd_reg;
-    logic [7:0] arg0, arg1, arg2;
+    /* verilator lint_off UNUSEDSIGNAL */
+    logic [7:0] arg0;
+    /* verilator lint_on UNUSEDSIGNAL */
+    logic [7:0] arg1, arg2;
     logic [7:0] resp_status;
     logic [7:0] resp_data;
     logic       nack_seen;

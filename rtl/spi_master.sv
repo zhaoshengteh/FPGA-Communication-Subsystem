@@ -52,7 +52,6 @@ module spi_master #(
     logic        lat_cpol;
     logic        lat_cpha;
     logic        lat_cs_hold;
-    logic [$clog2(NUM_CS)-1:0] lat_cs_sel;
 
     wire [15:0] eff_div = (cfg_clk_div == 16'd0) ? 16'd1 : cfg_clk_div;
 
@@ -70,7 +69,6 @@ module spi_master #(
             lat_cpol    <= 1'b0;
             lat_cpha    <= 1'b0;
             lat_cs_hold <= 1'b0;
-            lat_cs_sel  <= '0;
             rx_valid    <= 1'b0;
             rx_data     <= 8'd0;
             spi_sclk    <= 1'b0;
@@ -87,7 +85,6 @@ module spi_master #(
                         lat_cpol    <= cfg_cpol;
                         lat_cpha    <= cfg_cpha;
                         lat_cs_hold <= cmd_cs_hold;
-                        lat_cs_sel  <= cfg_cs_sel;
                         div_lim     <= eff_div - 16'd1;
                         div_cnt     <= 16'd0;
                         bit_cnt     <= 3'd7;

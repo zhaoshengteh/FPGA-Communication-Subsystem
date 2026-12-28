@@ -68,11 +68,13 @@ module comm_subsystem_top #(
 
     // UART FIFO & core signals
     logic             uart_tx_full, uart_tx_empty, uart_tx_ovf, uart_tx_udf;
+    /* verilator lint_off UNUSEDSIGNAL */
     logic             uart_rx_full, uart_rx_empty, uart_rx_ovf, uart_rx_udf;
     logic [7:0]       uart_tx_fifo_rdata, uart_rx_fifo_rdata;
     logic [CNT_W-1:0] uart_tx_cnt, uart_rx_cnt;
     logic             uart_tx_ready, uart_tx_busy;
     logic             uart_rx_valid, uart_rx_busy, err_uart_frame, err_uart_parity;
+    /* verilator lint_on UNUSEDSIGNAL */
     logic [7:0]       uart_rx_byte;
 
     // SPI & I2C core signals
@@ -156,6 +158,7 @@ module comm_subsystem_top #(
     // UART TX FIFO
     wire uart_tx_fire = !uart_tx_empty && uart_tx_ready;
 
+    /* verilator lint_off PINCONNECTEMPTY */
     sync_fifo #(
         .DATA_WIDTH (8),
         .DEPTH      (FIFO_DEPTH)
@@ -175,6 +178,7 @@ module comm_subsystem_top #(
         .overflow_err  (uart_tx_ovf),
         .underflow_err (uart_tx_udf)
     );
+    /* verilator lint_on PINCONNECTEMPTY */
 
     // UART TX
     uart_tx #(
@@ -213,6 +217,7 @@ module comm_subsystem_top #(
     );
 
     // UART RX FIFO
+    /* verilator lint_off PINCONNECTEMPTY */
     sync_fifo #(
         .DATA_WIDTH (8),
         .DEPTH      (FIFO_DEPTH)
@@ -232,6 +237,7 @@ module comm_subsystem_top #(
         .overflow_err  (uart_rx_ovf),
         .underflow_err (uart_rx_udf)
     );
+    /* verilator lint_on PINCONNECTEMPTY */
 
     // SPI Master
     spi_master #(
